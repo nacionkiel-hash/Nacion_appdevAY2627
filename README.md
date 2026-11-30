@@ -12,3 +12,13 @@ When rotating the screen, the Activity displays another set of onCreate(), onSta
 Logcat helped me identify the processes being executed because it displays the lifecycle methods in order. This allowed me to observe and verify which methods were triggered during screen rotation and when returning to the application.
 
 I had a hard time setting up the SDK and encountered a problem where my application would not run. After investigating the issue, I discovered that my project was not properly synchronized with the required SDK, which is necessary for building and running applications in Android Studio.
+
+Lab_Act2
+
+- ConstraintLayout is used when working with multiple components that need to be connected or aligned with one another.
+
+- LinearLayout is used to organize components in a single direction, either vertically or horizontally.
+
+- RelativeLayout positions components based on their relationship with other components or the parent layout, such as placing a button below a TextView.
+
+During the activity, MainActivity uses an Explicit Intent to open StationDetailActivity. After clicking the Call Support button, it uses an Implicit Intent because it opens the phone application with the contact number ready to dial.
