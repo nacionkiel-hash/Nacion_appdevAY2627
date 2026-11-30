@@ -3,6 +3,7 @@ package com.example.nacion_appdevay2627;
 import android.content.Intent;
 import android.os.Bundle;
 
+import android.net.Uri;
 import androidx.appcompat.app.AppCompatActivity;
 import android.util.Log;
 import android.widget.Toast;
@@ -14,6 +15,7 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
 
+
 public class MainActivity extends AppCompatActivity {
 
     public static  final String EXTRA_STATION_CODE = "extra_station_code";
@@ -21,7 +23,8 @@ public class MainActivity extends AppCompatActivity {
     public static  final String EXTRA_ISSUE_NOTE = "extra_issue_note";
 
     private ActivityMainBinding binding;
-    private String currentCode = "PC-07";
+    private String[] currentCode = {"PC-07", "PC-08", "PC-09"};
+    private int currentStation = 0;
     private String currentStatus = "Needs Check";
     private String currentNote = "Emulator slow to boot";
 
@@ -38,10 +41,6 @@ public class MainActivity extends AppCompatActivity {
             currentStatus, Toast.LENGTH_SHORT).show();
         }
     });
-
-    private static final String TAG = "LabCheckLifecycle";
-    private static final String KEY_LOG = "key_lifecycle_log";
-    private final StringBuilder traceBuilder = new StringBuilder();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -68,6 +67,18 @@ public class MainActivity extends AppCompatActivity {
 
             startActivity(Intent.createChooser(shareIntent, "Share Station Status"));
         });
+
+        binding.buttonSwitchStation.setOnClickListener(v ->{
+            currentStation ++;
+            if (currentStation >= currentCode.length) {
+                currentStation = 0;
+            }
+            binding.tvStationSpec.setText(currentCode[currentStation]);
+        });
+
+//        private static final String TAG = "LabCheckLifecycle";
+//        private static final String KEY_LOG = "key_lifecycle_log";
+//        private final StringBuilder traceBuilder = new StringBuilder();
 
 //        if (savedInstanceState != null) {
 //            traceBuilder.append(savedInstanceState.getString(KEY_LOG, ""));

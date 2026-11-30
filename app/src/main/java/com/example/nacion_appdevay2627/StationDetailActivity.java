@@ -1,6 +1,7 @@
 package com.example.nacion_appdevay2627;
 
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.Toast;
@@ -66,6 +67,16 @@ public class StationDetailActivity extends AppCompatActivity {
 
             setResult(RESULT_OK, reply);
             finish();
+        });
+
+        binding.btnMaintenance.setOnClickListener(v -> {
+
+            Intent dialIntent = new Intent(Intent.ACTION_DIAL);
+
+            dialIntent.setData(Uri.parse("tel:09123456789"));
+
+            startActivity(dialIntent);
+
         });
     }
 }
