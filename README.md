@@ -22,3 +22,11 @@ Lab_Act2
 - RelativeLayout positions components based on their relationship with other components or the parent layout, such as placing a button below a TextView.
 
 During the activity, MainActivity uses an Explicit Intent to open StationDetailActivity. After clicking the Call Support button, it uses an Implicit Intent because it opens the phone application with the contact number ready to dial.
+
+Lab_Act3
+
+An Activity is responsible for managing the main screen of the application. It handles the user interface and switching between screens. Meanwhile, a Fragment is a reusable component of the user interface that operates within an Activity.
+
+Declaring a duplicate Fragment in both the XML file using `android:name` and through FragmentTransaction creates two instances of the same Fragment. This causes overlapping UI components, where one Fragment may appear on top of the other.
+
+The `applyCurrentFilter()` method allowed me to filter the conditions by separating each one and assigning different colors, such as Green, Amber, and Red. This keeps the UI consistent by helping users easily distinguish between each condition, even after returning from StationDetailActivity.
